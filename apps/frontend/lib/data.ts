@@ -149,6 +149,17 @@ export const SKILLS: Skill[] = [
   { name: "Performance & SEO", icon: LineChart, category: "Quality" },
 ];
 
+export type ProjectRepo = {
+  label: string;
+  url: string;
+};
+
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  label: string;
+};
+
 export type Project = {
   title: string;
   description: string;
@@ -156,10 +167,66 @@ export type Project = {
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
+  repos?: ProjectRepo[];
+  screenshots?: ProjectScreenshot[];
   featured: boolean;
 };
 
 export const PROJECTS: Project[] = [
+  {
+    title: "Sabbir Academy — Full-Stack LMS Platform",
+    description:
+      "Production-grade learning management system for coding, CS theory, and career soft skills — featuring a built-in Monaco code editor with live preview, course catalog, video streaming, AI chat assistant, and full admin controls.",
+    highlights: [
+      "Built an interactive in-browser code studio using Monaco Editor with multi-file HTML/CSS/JS tabs, live browser preview, console output, and stdin support.",
+      "Engineered a modular NestJS + Prisma + PostgreSQL backend covering auth (JWT/Argon2), chunked video uploads, course access requests, progress tracking, analytics, audit logs, and a Gemini AI assistant.",
+      "Shipped dedicated student and admin portals with course enrollment checkout, bKash payment verification, custom video player, rate limiting, Swagger API docs, and Helmet security.",
+    ],
+    stack: [
+      "Next.js 14",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Monaco Editor",
+      "Gemini AI",
+    ],
+    liveUrl: "https://sabbir-lms.vercel.app/",
+    repos: [
+      {
+        label: "Frontend Repo",
+        url: "https://github.com/sabbir-hossen66/LMS-frontend",
+      },
+      {
+        label: "Backend Repo",
+        url: "https://github.com/sabbir-hossen66/lms-backend",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/images/projects/lms-catalog.png",
+        alt: "Sabbir Academy homepage showing the course catalog and search",
+        label: "Course Catalog",
+      },
+      {
+        src: "/images/projects/lms-editor.png",
+        alt: "Sabbir Academy built-in Monaco code editor with live browser preview",
+        label: "Live Code Editor",
+      },
+      {
+        src: "/images/projects/lms-contact.png",
+        alt: "Sabbir Academy contact page with WhatsApp quick message integration",
+        label: "Contact & Support",
+      },
+      {
+        src: "/images/projects/lms-register.png",
+        alt: "Sabbir Academy student registration form",
+        label: "Student Signup",
+      },
+    ],
+    featured: true,
+  },
   {
     title: "Enterprise CRM / SaaS Platform",
     description:
